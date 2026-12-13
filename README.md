@@ -17,9 +17,10 @@ Pipeline de procesamiento masivo de datos con **Apache Spark (PySpark 4.3.0)** e
 
 ## Cómo Reproducir en WSL (Ubuntu)
 
-1. Abrir una terminal en **WSL Ubuntu** y situarse en el directorio del proyecto:
+1. Abrir una terminal en **WSL Ubuntu**, clonar el repositorio y situarse en su directorio:
    ```bash
-   cd "/mnt/d/Estudios_Maestria/Master_Informatica/Computación de Altas Prestaciones/Practicas_Deberes/Laboratorio2_PySpark"
+   git clone https://github.com/EvilJKD/uc3m-hpc-lab2-pyspark-nyc2025.git
+   cd uc3m-hpc-lab2-pyspark-nyc2025
    ```
 2. Configurar el entorno virtual y verificar/descargar los datos de 2025:
    ```bash
