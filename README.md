@@ -32,6 +32,24 @@ Pipeline de procesamiento masivo de datos con **Apache Spark (PySpark 4.3.0)** e
    ~/venvs/pyspark_lab2/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=2400 Laboratorio2_PySpark_NYC_TLC_2025.ipynb
    ```
 
+## Limpieza y Filtrado de Datos
+
+Partiendo de **48,722,602 registros brutos** (los 12 ficheros Parquet de 2025), se aplicó un filtrado de calidad de datos que descartó **4,888,025 registros anómalos (10.03%)** y retuvo **43,834,577 viajes válidos (89.97%)**.
+
+### Reglas aplicadas sobre el dataset base (`df_clean`)
+1. **Ventana temporal y coherencia de fechas:**
+   - `2025-01-01 00:00:00 <= tpep_pickup_datetime < 2026-01-01 00:00:00` (elimina fechas erróneas fuera de 2025).
+   - `tpep_dropoff_datetime > tpep_pickup_datetime` (descarta viajes con llegada anterior o igual a la recogida).
+2. **Duración válida:** `60 <= duration_sec <= 18,000` (entre **1 minuto** y **5 horas**, eliminando cancelaciones inmediatas y taxímetros olvidados encendidos).
+3. **Distancia válida:** `0 < trip_distance < 200` millas (descarta distancias nulas/negativas y valores extremos atípicos).
+4. **Importes válidos:** `0 < fare_amount < 1,000` USD y `total_amount > 0` USD (descarta reembolsos, ajustes negativos y errores de tarificación).
+5. **Velocidad media realista:** `1.0 <= speed_kmh <= 130.0` km/h, calculada a partir de `trip_distance` y `duration_sec` (elimina velocidades imposibles derivadas de fallos de GPS o reloj).
+6. **Zonas geográficas completas:** `PULocationID IS NOT NULL` y `DOLocationID IS NOT NULL` para garantizar el cruce con `taxi_zone_lookup.csv`.
+
+### Filtros adicionales por estudio
+- **Estudio 2 (Geografía):** para la matriz de flujos entre *boroughs* se excluyen registros con `Borough = 'Unknown'` o zona nula.
+- **Estudio 3 (Finanzas):** el análisis de porcentaje de propina por número de pasajeros se restringe a pagos con **tarjeta de crédito** (`payment_type = 1`) y `passenger_count` entre `1` y `6`, ya que las propinas en efectivo no quedan registradas en el taxímetro (`tip_amount = 0`). Para `cbd_congestion_fee`, los valores nulos se normalizan a `0.0`.
+
 ## Resumen de Resultados (Año Completo 2025)
 
 - **Volumen bruto:** `48,722,602` viajes (`791.53 MB` en 12 ficheros Parquet ZSTD).
