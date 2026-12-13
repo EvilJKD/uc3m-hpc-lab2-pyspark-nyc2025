@@ -1,0 +1,17 @@
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Datos pesados (si se descargan localmente)
+data_tlc/
+*.parquet
+*.csv
+
+# Temporales / SO
+.DS_Store
+Thumbs.db
