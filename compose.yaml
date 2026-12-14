@@ -1,0 +1,15 @@
+services:
+  pyspark-lab:
+    build: .
+    image: pyspark-nyc-lab:local
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/workspace
+      - "${HOME}/data_tlc:/home/spark/data_tlc"
+    working_dir: /workspace
+    environment:
+      SPARK_LOCAL_IP: 127.0.0.1
+      PYSPARK_SUBMIT_ARGS: "--conf spark.local.dir=/tmp/spark-tmp pyspark-shell"
+    tmpfs:
+      - /tmp/spark-tmp:size=4g

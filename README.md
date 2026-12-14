@@ -1,11 +1,11 @@
 # Laboratorio 2 — PySpark HPC: NYC TLC Yellow Taxi (2025)
 
-Pipeline de procesamiento masivo de datos con **Apache Spark (PySpark 4.3.0)** ejecutado en **WSL2 (Ubuntu)** sobre los **12 meses completos de 2025** del conjunto oficial *NYC Taxi & Limousine Commission (TLC) Yellow Taxi Trip Records* en formato Apache Parquet.
+Pipeline de procesamiento masivo de datos con **Apache Spark (PySpark 4.3.0)** ejecutado en contenedor Docker (compatible con macOS y Linux) sobre los **12 meses completos de 2025** del conjunto oficial *NYC Taxi & Limousine Commission (TLC) Yellow Taxi Trip Records* en formato Apache Parquet.
 
 ## Estructura del Proyecto
 
 - `Laboratorio2_PySpark_NYC_TLC_2025.ipynb`: Notebook único entregable con comentarios didácticos, salidas ejecutadas, 6 figuras embebidas, informe de rendimiento y espacio reservado al final (Sección 8) para las conclusiones del autor.
-- `setup_wsl.sh`: Script idempotente para crear el entorno virtual `~/venvs/pyspark_lab2` en WSL, instalar las dependencias y registrar el kernel `pyspark-lab2`.
+- `Dockerfile` y `compose.yaml`: entorno reproducible con Java, PySpark, dependencias y Jupyter Lab.
 - `download_data.sh`: Script idempotente para descargar los 12 ficheros Parquet de Yellow Taxi 2025 (`yellow_tripdata_2025-01.parquet` a `2025-12.parquet`) y `taxi_zone_lookup.csv` en `~/data_tlc`.
 - `requirements.txt`: Dependencias Python (`pyspark>=4.1.0` compatible con Python 3.14, `pyarrow`, `pandas`, `numpy`, `matplotlib`, `seaborn`, `jupyter`, `ipykernel`, `nbconvert`, `nbformat`).
 
@@ -15,22 +15,23 @@ Pipeline de procesamiento masivo de datos con **Apache Spark (PySpark 4.3.0)** e
 - **DataFrame API (`select`, `filter`, `groupBy`, `agg`, `join`)**: Sección 2 (Ingesta, Parquet vs. CSV y Limpieza), Sección 3 (Estudio 1 — Variante 2 y Heatmap), Sección 4 (Estudio 2 — Rutas con `F.broadcast()`), Sección 5 (Estudio 3 — Propinas y `cbd_congestion_fee`) y Secciones 6.1–6.3 (Benchmarks HPC).
 - **RDD API (`.rdd`, `filter`, `map`, `reduceByKey`, `mapValues`)**: Sección 3 (Estudio 1 — Variante 3) y Sección 6.1 (Strong Scaling — Variante RDD).
 
-## Cómo Reproducir en WSL (Ubuntu)
+## Cómo reproducir con Docker (macOS y Linux)
 
-1. Abrir una terminal en **WSL Ubuntu**, clonar el repositorio y situarse en su directorio:
-   ```bash
-   git clone https://github.com/EvilJKD/uc3m-hpc-lab2-pyspark-nyc2025.git
-   cd uc3m-hpc-lab2-pyspark-nyc2025
-   ```
-2. Configurar el entorno virtual y verificar/descargar los datos de 2025:
-   ```bash
-   bash setup_wsl.sh
-   bash download_data.sh
-   ```
-3. Ejecutar o abrir el Notebook con el kernel `Python (PySpark Lab 2 - WSL)` (`pyspark-lab2`):
-   ```bash
-   ~/venvs/pyspark_lab2/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=2400 Laboratorio2_PySpark_NYC_TLC_2025.ipynb
-   ```
+Instala [Docker Desktop](https://www.docker.com/products/docker-desktop/) en macOS o Docker Engine con el complemento Compose en Linux. Desde la raíz del repositorio:
+
+```bash
+docker compose build
+docker compose run --rm pyspark-lab bash download_data.sh
+docker compose up
+```
+
+Abre [http://localhost:8888](http://localhost:8888) y abre el notebook. El repositorio está montado en `/workspace` y los datos del host en `/home/spark/data_tlc`. Para detener Jupyter, pulsa `Ctrl+C` y ejecuta `docker compose down` en otra terminal si el contenedor sigue activo.
+
+Para ejecutar el notebook completo sin abrir el navegador:
+
+```bash
+docker compose run --rm pyspark-lab jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=2400 Laboratorio2_PySpark_NYC_TLC_2025.ipynb
+```
 
 ## Limpieza y Filtrado de Datos
 
