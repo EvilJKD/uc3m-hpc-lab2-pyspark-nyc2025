@@ -23,6 +23,8 @@ docker compose up
 
 Abre [http://localhost:8888](http://localhost:8888) y ejecuta `Laboratorio2_PySpark_NYC_TLC_2025.ipynb` de principio a fin. El notebook verifica que estén disponibles los 12 Parquet y el lookup de zonas antes de iniciar el análisis.
 
+El driver de Spark usa 4 GiB de heap. Asigna a Docker al menos 6 GB de RAM y deja espacio de disco para los temporales de shuffle.
+
 Para ejecutar el notebook sin abrir Jupyter Lab:
 
 ```bash

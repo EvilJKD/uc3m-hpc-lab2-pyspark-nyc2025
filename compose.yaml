@@ -10,6 +10,4 @@ services:
     working_dir: /workspace
     environment:
       SPARK_LOCAL_IP: 127.0.0.1
-      PYSPARK_SUBMIT_ARGS: "--conf spark.local.dir=/tmp/spark-tmp pyspark-shell"
-    tmpfs:
-      - /tmp/spark-tmp:size=4g
+      PYSPARK_SUBMIT_ARGS: "--driver-memory 4g --conf spark.local.dir=/tmp/spark-tmp pyspark-shell"
