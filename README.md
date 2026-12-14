@@ -1,6 +1,6 @@
 # Laboratorio 2 — PySpark HPC: NYC TLC Yellow Taxi (2025)
 
-Pipeline de procesamiento masivo de datos con **Apache Spark (PySpark 4.3.0)** ejecutado en contenedor Docker (compatible con macOS y Linux) sobre los **12 meses completos de 2025** del conjunto oficial *NYC Taxi & Limousine Commission (TLC) Yellow Taxi Trip Records* en formato Apache Parquet.
+Pipeline de procesamiento masivo de datos con **Apache Spark (PySpark 4.3.0)** ejecutado en contenedor Docker sobre los **12 meses completos de 2025** del conjunto oficial *NYC Taxi & Limousine Commission (TLC) Yellow Taxi Trip Records* en formato Apache Parquet.
 
 ## Estructura del Proyecto
 
@@ -15,9 +15,9 @@ Pipeline de procesamiento masivo de datos con **Apache Spark (PySpark 4.3.0)** e
 - **DataFrame API (`select`, `filter`, `groupBy`, `agg`, `join`)**: Sección 2 (Ingesta, Parquet vs. CSV y Limpieza), Sección 3 (Estudio 1 — Variante 2 y Heatmap), Sección 4 (Estudio 2 — Rutas con `F.broadcast()`), Sección 5 (Estudio 3 — Propinas y `cbd_congestion_fee`) y Secciones 6.1–6.3 (Benchmarks HPC).
 - **RDD API (`.rdd`, `filter`, `map`, `reduceByKey`, `mapValues`)**: Sección 3 (Estudio 1 — Variante 3) y Sección 6.1 (Strong Scaling — Variante RDD).
 
-## Cómo reproducir con Docker (macOS y Linux)
+## Cómo reproducir con Docker
 
-Instala [Docker Desktop](https://www.docker.com/products/docker-desktop/) en macOS o Docker Engine con el complemento Compose en Linux. Desde la raíz del repositorio:
+Instala [Docker Desktop](https://www.docker.com/products/docker-desktop/) en macOS. Desde la raíz del repositorio:
 
 ```bash
 docker compose build
