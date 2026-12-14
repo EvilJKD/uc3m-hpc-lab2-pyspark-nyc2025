@@ -12,13 +12,14 @@ Entregar un único notebook reproducible con Docker que cumpla el enunciado sin 
   2. Rutas más frecuentes, con DataFrame API.
   3. Propinas por método de pago, con DataFrame API.
 - Para cada estudio, informar tiempo de ejecución y número de viajes procesados.
-- Añadir una comparación de aceleración en dos variantes de la consulta de rutas: join estándar y broadcast join. Mantener el mismo resultado y volumen en ambas.
+- Medir los tres estudios con `local[1]`, `local[2]`, `local[4]`, `local[8]` y `local[16]`; informar aceleración respecto a un core y eficiencia.
+- Implementar el estudio de velocidad media por hora en SQL, DataFrame y RDD para cada configuración de cores.
 - Ejecutar la preparación, descarga y notebook mediante Docker Compose.
 
 ## Fuera de alcance
 
 - Comparar años distintos o mezclar el CSV de 2017 con los Parquet de 2025.
-- Añadir más estudios, gráficos o benchmarks de escalabilidad que no sean necesarios para responder al enunciado.
+- Añadir más estudios, gráficos o benchmarks que no sean necesarios para la escalabilidad requerida.
 - Mantener instrucciones de instalación local o específicas de un sistema operativo.
 
 ## Criterios de entrega

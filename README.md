@@ -5,8 +5,8 @@ Pipeline compacto de procesamiento con PySpark sobre los 12 meses de 2025 public
 ## Alcance
 
 - Tres estudios: velocidad media por hora, rutas más frecuentes y propinas por método de pago y pasajeros.
-- Comparación del estudio temporal con Spark SQL, DataFrame y RDD.
-- Comparación de dos variantes del join geográfico y cálculo de la aceleración observada.
+- Estudio temporal comparado con Spark SQL, DataFrame y RDD.
+- Ejecución de los tres estudios con 1, 2, 4, 8 y 16 cores y cálculo de speedup y eficiencia.
 - Conteos de viajes y tiempos medidos durante la ejecución.
 
 El CSV de enero de 2017 no se mezcla con los datos de 2025: corresponde a otro periodo y no hace falta para el análisis acotado.
