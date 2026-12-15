@@ -8,7 +8,8 @@ ENV DEBIAN_FRONTEND=noninteractive \
     HOME=/home/spark
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3 python3-pip python3-venv curl ca-certificates && \
+    python3 python3-pip python3-venv curl ca-certificates \
+    pandoc texlive-xetex texlive-fonts-recommended texlive-plain-generic && \
     rm -rf /var/lib/apt/lists/* && \
     useradd --create-home --shell /bin/bash spark
 
