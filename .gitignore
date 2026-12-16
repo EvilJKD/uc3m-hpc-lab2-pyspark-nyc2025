@@ -15,3 +15,6 @@ data_tlc/
 # Temporales / SO
 .DS_Store
 Thumbs.db
+
+# Papelera de Jupyter (se crea al borrar archivos desde el explorador)
+.Trash-*/
